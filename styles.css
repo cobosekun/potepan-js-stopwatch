@@ -1,0 +1,146 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #162021;
+  background:
+    linear-gradient(135deg, rgba(42, 157, 143, 0.16), transparent 38%),
+    linear-gradient(315deg, rgba(233, 196, 106, 0.22), transparent 40%),
+    #f6f7f3;
+}
+
+button {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.app {
+  width: min(560px, calc(100% - 32px));
+  min-height: 100vh;
+  margin: 0 auto;
+  display: grid;
+  align-items: center;
+  padding: 32px 0;
+}
+
+.panel {
+  min-height: 620px;
+  padding: 28px;
+  border: 1px solid rgba(22, 32, 33, 0.12);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 20px 60px rgba(22, 32, 33, 0.08);
+}
+
+.section-header {
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #2a9d8f;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.65rem, 4vw, 2.45rem);
+  line-height: 1.1;
+}
+
+.time-display {
+  display: grid;
+  place-items: center;
+  min-height: 190px;
+  margin-bottom: 22px;
+  border: 1px solid rgba(42, 157, 143, 0.22);
+  border-radius: 8px;
+  color: #0f3435;
+  background: #edf8f6;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: clamp(2.25rem, 8vw, 4.15rem);
+  font-weight: 800;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.controls button {
+  min-height: 54px;
+  border-radius: 8px;
+  color: #182426;
+  background: #eef1ed;
+  font-weight: 800;
+  transition: transform 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+.controls button:hover {
+  transform: translateY(-1px);
+  background: #dfe6df;
+}
+
+.controls button:active {
+  transform: translateY(1px);
+}
+
+.controls .primary {
+  color: #fff;
+  background: #2a9d8f;
+}
+
+.controls .primary.running {
+  background: #e76f51;
+}
+
+.lap-list {
+  min-height: 220px;
+  max-height: 220px;
+  margin: 22px 0 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.lap-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 4px;
+  border-bottom: 1px solid rgba(22, 32, 33, 0.1);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+.lap-list li span:first-child {
+  color: #687372;
+}
+
+@media (max-width: 460px) {
+  .app {
+    width: min(100% - 20px, 560px);
+    padding: 10px 0;
+  }
+
+  .panel {
+    min-height: auto;
+    padding: 16px;
+  }
+
+  .controls {
+    grid-template-columns: 1fr;
+  }
+
+  .time-display {
+    min-height: 140px;
+  }
+}

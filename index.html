@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ストップウォッチ</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <section class="panel stopwatch-panel" aria-labelledby="stopwatch-title">
+      <div class="section-header">
+        <p class="eyebrow">Stopwatch</p>
+        <h1 id="stopwatch-title">ストップウォッチ</h1>
+      </div>
+
+      <div class="time-display" id="timeDisplay" aria-live="polite">00:00:00.00</div>
+
+      <div class="controls" aria-label="ストップウォッチ操作">
+        <button type="button" id="startStopBtn" class="primary">Start</button>
+        <button type="button" id="lapBtn">Lap</button>
+        <button type="button" id="resetBtn">Reset</button>
+      </div>
+
+      <ol class="lap-list" id="lapList" aria-label="ラップタイム"></ol>
+    </section>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
