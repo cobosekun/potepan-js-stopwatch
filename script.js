@@ -1,14 +1,12 @@
 $(function () {
   const timeDisplay = document.getElementById("timeDisplay");
-  const startStopBtn = document.getElementById("startStopBtn");
+  const startBtn = document.getElementById("startBtn");
+  const stopBtn = document.getElementById("stopBtn");
   const resetBtn = document.getElementById("resetBtn");
-  const lapBtn = document.getElementById("lapBtn");
-  const lapList = document.getElementById("lapList");
 
   let startTime = 0;
   let elapsedTime = 0;
   let timerId = null;
-  let lapCount = 0;
 
   function formatTime(ms) {
     const totalCentiseconds = Math.floor(ms / 10);
@@ -31,44 +29,28 @@ $(function () {
   }
 
   function startStopwatch() {
+    if (timerId !== null) return;
+
     startTime = Date.now() - elapsedTime;
     timerId = window.setInterval(function () {
       elapsedTime = Date.now() - startTime;
       renderStopwatch();
     }, 10);
-
-    $(startStopBtn).text("Stop").addClass("running");
   }
 
   function stopStopwatch() {
+    if (timerId === null) return;
+
     window.clearInterval(timerId);
     timerId = null;
-    $(startStopBtn).text("Start").removeClass("running");
   }
 
-  startStopBtn.addEventListener("click", function () {
-    if (timerId) {
-      stopStopwatch();
-    } else {
-      startStopwatch();
-    }
-  });
+  startBtn.addEventListener("click", startStopwatch);
+  stopBtn.addEventListener("click", stopStopwatch);
 
   resetBtn.addEventListener("click", function () {
     stopStopwatch();
     elapsedTime = 0;
-    lapCount = 0;
     renderStopwatch();
-    $(lapList).empty();
-  });
-
-  lapBtn.addEventListener("click", function () {
-    if (elapsedTime === 0) return;
-
-    lapCount += 1;
-    $("<li>")
-      .append($("<span>").text("Lap " + lapCount))
-      .append($("<strong>").text(formatTime(elapsedTime)))
-      .prependTo(lapList);
   });
 });

@@ -29,7 +29,6 @@ button {
 }
 
 .panel {
-  min-height: 620px;
   padding: 28px;
   border: 1px solid rgba(22, 32, 33, 0.12);
   border-radius: 8px;
@@ -99,32 +98,6 @@ h1 {
   background: #2a9d8f;
 }
 
-.controls .primary.running {
-  background: #e76f51;
-}
-
-.lap-list {
-  min-height: 220px;
-  max-height: 220px;
-  margin: 22px 0 0;
-  padding: 0;
-  overflow: auto;
-  list-style: none;
-}
-
-.lap-list li {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 4px;
-  border-bottom: 1px solid rgba(22, 32, 33, 0.1);
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-}
-
-.lap-list li span:first-child {
-  color: #687372;
-}
-
 @media (max-width: 460px) {
   .app {
     width: min(100% - 20px, 560px);
@@ -132,7 +105,6 @@ h1 {
   }
 
   .panel {
-    min-height: auto;
     padding: 16px;
   }
 
